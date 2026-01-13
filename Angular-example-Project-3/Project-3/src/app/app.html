@@ -1,0 +1,14 @@
+<h1 class="header">Welcome to Our Store</h1>
+<h2 class="title">Available Products</h2>
+<div class="product-container">
+  <div *ngFor="let product of products" class="product-card">
+    <div class="product-name">{{product.name}}</div>
+    <div class="product-description">{{product.description}}</div>
+
+    <div class="product-price">
+      {{product.price | currency:'INR'}}</div>
+
+      <button class="add-btn" (click)="addToCart(product)">Add to Cart
+      </button>
+  </div>
+</div>

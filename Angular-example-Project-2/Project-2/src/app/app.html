@@ -1,0 +1,143 @@
+<div [class.dark-mode]="darkMode" class="app-container">
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="/flower1.jpg" alt="College Logo" class="logo-img">
+        <div>
+          <h1 class="college-name">{{ collegeName }}</h1>
+          <p class="tagline">{{ collegeTagline }}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Student Registration Section -->
+    <section class="card">
+      <h2 class="section-title">Student Registration</h2>
+      <div class="form-group">
+        <label for="name">Student Name</label>
+        <input 
+          id="name"
+          [(ngModel)]="studentName" 
+          placeholder="Enter your name"
+          class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input 
+          id="location"
+          [(ngModel)]="location" 
+          placeholder="Enter your location"
+          class="input-field">
+      </div>
+
+      <div class="button-group">
+        <button (click)="showMessage()" class="btn btn-primary">
+          Generate Welcome Message
+        </button>
+        <button (click)="resetForm()" class="btn btn-secondary">
+          Reset Form
+        </button>
+      </div>
+
+      <div *ngIf="message" class="message-box" [@fadeIn]>
+        <strong>{{ message }}</strong>
+      </div>
+    </section>
+
+    <!-- Statistics Dashboard -->
+    <section class="card stats-grid">
+      <div class="stat-card">
+        <h3>Total Courses</h3>
+        <p class="stat-number">{{ courses.length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Enrolled Courses</h3>
+        <p class="stat-number">{{ getEnrollmentCount() }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Available Courses</h3>
+        <p class="stat-number">{{ getCoursesByStatus(false).length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Location</h3>
+        <p class="stat-number">{{ location }}</p>
+      </div>
+    </section>
+
+    <!-- Course Catalog Section -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">Course Catalog</h2>
+        <button (click)="toggleCourseDetails()" class="btn btn-secondary btn-sm">
+          {{ showCourseDetails ? 'Hide' : 'Show' }} Details
+        </button>
+      </div>
+
+      <div class="course-grid">
+        <div *ngFor="let course of courses" 
+             class="course-card"
+             [class.enrolled]="course.enrolled">
+          <div class="course-header">
+            <h3>{{ course.name }}</h3>
+            <span class="course-badge" [class.active]="course.enrolled">
+              {{ course.enrolled ? 'Enrolled' : 'Available' }}
+            </span>
+          </div>
+          
+          <div *ngIf="showCourseDetails" class="course-details">
+            <p class="course-description">{{ course.description }}</p>
+            <p class="course-duration">
+              <strong>Duration:</strong> {{ course.duration }}
+            </p>
+          </div>
+
+          <button 
+            (click)="enrollCourse(course)" 
+            class="btn"
+            [class.btn-danger]="course.enrolled"
+            [class.btn-success]="!course.enrolled">
+            {{ course.enrolled ? 'Unenroll' : 'Enroll Now' }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="getEnrollmentCount() > 0" class="enrolled-summary">
+        <h3>Your Enrolled Courses</h3>
+        <ul class="enrolled-list">
+          <li *ngFor="let course of getEnrolledCourses()">
+            {{ course.name }} - {{ course.duration }}
+          </li>
+        </ul>
+        <button (click)="clearEnrollments()" class="btn btn-danger">
+          Clear All Enrollments
+        </button>
+      </div>
+    </section>
+
+    <!-- Toggle Demo Section -->
+    <section class="card">
+      <h2 class="section-title">Interactive Demo</h2>
+      <button (click)="toggleWelcome()" class="btn btn-primary">
+        {{ showWelcome ? 'Hide' : 'Show' }} Welcome Panel
+      </button>
+
+      <div *ngIf="showWelcome" class="welcome-panel">
+        <h3>🎓 Welcome to Our Learning Platform!</h3>
+        <p>Explore our comprehensive courses and start your learning journey today.</p>
+        <p><strong>Current Students:</strong> {{ studentName || 'Guest' }}</p>
+        <p><strong>Campus Location:</strong> {{ location }}</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2024 {{ collegeName }}. All rights reserved.</p>
+    <p>Visit Count: {{ visitCount }}</p>
+  </footer>
+</div>
